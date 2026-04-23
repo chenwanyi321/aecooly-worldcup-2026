@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aecooly × 2026 FIFA World Cup — 红人营销方案</title>
+<style>
+  :root {
+    --red:    #C81026;
+    --gold:   #D4A017;
+    --dark:   #0F0F1A;
+    --card:   #1A1A2E;
+    --border: #2A2A45;
+    --text:   #E0E0E0;
+    --muted:  #888;
+    --white:  #FFFFFF;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0F0F1A 0%, #1A0A10 50%, #0F0F1A 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 72px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,16,38,.18), transparent);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200,16,38,.15);
+    border: 1px solid rgba(200,16,38,.4);
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--red); }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item { text-align: center; }
+  .hero-meta-item .val {
+    display: block;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--gold);
+  }
+  .hero-meta-item .lbl {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,15,26,.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; gap: 0; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display:none; }
+  .nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 16px 14px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color .2s, border-color .2s;
+  }
+  .nav a:hover { color: var(--white); border-color: var(--red); }
+
+  /* ── LAYOUT ── */
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── SECTION ── */
+  section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .section-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 40px;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: rgba(200,16,38,.08);
+    border-left: 3px solid var(--red);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 24px 0;
+    color: #ccc;
+    font-style: italic;
+    font-size: 14px;
+  }
+  .callout strong { color: var(--white); font-style: normal; }
+
+  /* ── CARD GRID ── */
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: rgba(200,16,38,.5); transform: translateY(-2px); }
+  .card-icon { font-size: 28px; margin-bottom: 12px; }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .card-body { font-size: 13.5px; color: var(--muted); }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; border-radius: 10px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  thead th {
+    background: var(--card);
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td { padding: 12px 16px; color: var(--text); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+
+  /* ── BADGE / TAG ── */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .badge-red   { background: rgba(200,16,38,.2);  color: #ff6b7a; border: 1px solid rgba(200,16,38,.4); }
+  .badge-gold  { background: rgba(212,160,23,.2); color: var(--gold); border: 1px solid rgba(212,160,23,.4); }
+  .badge-gray  { background: rgba(255,255,255,.06); color: var(--muted); border: 1px solid var(--border); }
+  .badge-green { background: rgba(39,174,96,.15); color: #6fcf97; border: 1px solid rgba(39,174,96,.3); }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--red), var(--gold), var(--border));
+    border-radius: 2px;
+  }
+  .tl-item { position: relative; margin-bottom: 32px; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot {
+    position: absolute;
+    left: -28px; top: 4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid var(--dark);
+    box-shadow: 0 0 0 3px rgba(200,16,38,.25);
+  }
+  .tl-dot.gold { background: var(--gold); box-shadow: 0 0 0 3px rgba(212,160,23,.25); }
+  .tl-dot.gray { background: var(--border); box-shadow: none; }
+  .tl-time {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .tl-time.gold { color: var(--gold); }
+  .tl-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .tl-body { font-size: 13.5px; color: var(--muted); }
+
+  /* ── COLOR CARDS ── */
+  .color-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .color-card-top {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+  }
+  .color-card-body { background: var(--card); padding: 16px; }
+  .color-card-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .color-card-tag { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+  .color-card-desc { font-size: 13px; color: var(--muted); }
+
+  /* ── PRIORITY BLOCK ── */
+  .priority-block {
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .priority-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .priority-header.p0 { background: rgba(200,16,38,.12); }
+  .priority-header.p1 { background: rgba(212,160,23,.10); }
+  .priority-header.p2 { background: rgba(255,255,255,.04); }
+  .priority-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .p0 .priority-label { color: var(--red); }
+  .p1 .priority-label { color: var(--gold); }
+  .p2 .priority-label { color: var(--muted); }
+  .priority-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .priority-body { padding: 20px; background: var(--card); }
+  .priority-body ul { list-style: none; }
+  .priority-body li {
+    padding: 6px 0 6px 18px;
+    position: relative;
+    font-size: 13.5px;
+    color: var(--muted);
+    border-bottom: 1px solid rgba(255,255,255,.04);
+  }
+  .priority-body li:last-child { border-bottom: none; }
+  .priority-body li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-weight: 700;
+  }
+  .priority-body li strong { color: var(--text); }
+
+  /* ── INSIGHT BOX ── */
+  .insight {
+    background: linear-gradient(135deg, rgba(212,160,23,.08), rgba(200,16,38,.06));
+    border: 1px solid rgba(212,160,23,.25);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 24px 0;
+  }
+  .insight-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 10px;
+  }
+  .insight p { font-size: 14px; color: #bbb; line-height: 1.7; }
+
+  /* ── KPI ROW ── */
+  .kpi-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .kpi {
+    flex: 1 1 160px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    text-align: center;
+  }
+  .kpi-val {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--red);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .kpi-lbl { font-size: 12px; color: var(--muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  footer strong { color: var(--text); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { padding: 48px 16px 40px; }
+    section { padding: 48px 0; }
+    .hero-meta { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">内部执行方案 · 2026</div>
+  <h1>Aecooly <span>×</span> FIFA World Cup</h1>
+  <p class="hero-sub">红人营销执行手册 · Influencer Marketing Playbook</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span class="val">4</span><span class="lbl">定制配色</span></div>
+    <div class="hero-meta-item"><span class="val">June 11</span><span class="lbl">开赛日期</span></div>
+    <div class="hero-meta-item"><span class="val">2条</span><span class="lbl">内容主线</span></div>
+    <div class="hero-meta-item"><span class="val">3</span><span class="lbl">关键市场</span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#lesson">经验复盘</a>
+    <a href="#strategy">核心策略</a>
+    <a href="#colors">配色合规</a>
+    <a href="#creative">创意内容</a>
+    <a href="#influencer">红人选择</a>
+    <a href="#matchup">赛程机会</a>
+    <a href="#brief">Brief框架</a>
+    <a href="#budget">预算分配</a>
+  </div>
+</nav>
+
+<!-- SECTION 1: COACHELLA LESSON -->
+<section id="lesson">
+  <div class="wrap">
+    <div class="section-label">出发点</div>
+    <h2 class="section-title">Coachella经验复盘 → 世界杯优化方向</h2>
+    <p class="section-desc">Coachella阶段整体曝光目标达成，世界杯在此基础上重点提升产品话题度与讨论度。</p>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-title">红人筛选维度补充</div>
+        <div class="card-body">Coachella以到场参与者为主要筛选标准，世界杯在此基础上增加受众匹配维度，以fan购买动机作为核心筛选依据。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">内容产品感强化</div>
+        <div class="card-body">产品以vlog植入为主，出场时机偏后，产品存在感较弱。世界杯Brief明确产品前置出场要求，同步加入互动钩子设计，提升评论区活跃度。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">内容叙事框架统一</div>
+        <div class="card-body">Brief以使用场景为主，内容情绪基调分散。世界杯每阶段给定情绪方向，赛期主推强反差/身份认同类内容，提升内容辨识度。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: STRATEGY -->
+<section id="strategy">
+  <div class="wrap">
+    <div class="section-label">核心定位</div>
+    <h2 class="section-title">不蹭足球，蹭"夏天户外看球这件事"</h2>
+    <p class="section-desc">世界杯是触发器，美国6月高温户外观赛才是产品的真实使用场景。四个配色是情感钩子，不是主角。</p>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <div class="card-title">目标受众重新定义</div>
+        <div class="card-body">不是"足球迷"，而是<strong style="color:#fff">计划户外看世界杯、但不知道怎么扛过夏天的人</strong>。他们搜索的是"watch party essentials"，不是战术分析。</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">❄️</div>
+        <div class="card-title">产品核心差异点</div>
+        <div class="card-body"><strong style="color:#fff">真正吹冷风</strong>（非循环热风）+ 喷雾功能视觉冲击强，天然适合短视频展示。这是在镜头里必须被看到的差异，不能只靠口播。</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏆</div>
+        <div class="card-title">四个配色的价值</div>
+        <div class="card-body">不是"产品SKU"，是<strong style="color:#fff">内容引爆点</strong>。每个配色对应一个球迷群体的身份认同，这是Coachella完全没有的武器。</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">两条内容线，必须分开管理</div>
+      <p>
+        <strong style="color:#fff">主线——创意内容：</strong>以产品为原点，从四个配色的特殊性出发，用章鱼保罗式预测机制、PK对决、押注等玩法制造话题，驱动评论区讨论。这条线需要按<em>创意逻辑</em>选红人。<br><br>
+        <strong style="color:#fff">副线——场景植入：</strong>户外看球、watch party、summer essentials等融入式内容，提供曝光基础盘。这条线按<em>受众匹配逻辑</em>选红人。<br><br>
+        两条线要求的红人类型、Brief框架、成效指标完全不同，不能混用同一套管理标准。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: COLORS -->
+<section id="colors">
+  <div class="wrap">
+    <div class="section-label">配色资产</div>
+    <h2 class="section-title">定制配色合规说明</h2>
+    <div class="insight">
+      <div class="insight-title">合规红线（必须写进每一份Brief）</div>
+      <p>
+        ✅ 可以说："World Cup season colorway" / "game day collection" / "为世界杯加油季推出的限定配色"<br>
+        ❌ 不能说：任何暗示官方授权的词，包括 "official"、"licensed"、"联名"、"合作款"<br>
+        ❌ 不能出现：FIFA官方logo、国家足协官方标识
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: CREATIVE -->
+<section id="creative">
+  <div class="wrap">
+    <div class="section-label">创意主线</div>
+    <h2 class="section-title">七个创意方向 · 主次分层</h2>
+    <p class="section-desc">核心玩法：配色风扇 × 队伍预测。类似"章鱼保罗"机制，以产品为预测道具，用四个配色代表四支队伍。</p>
+
+    <div class="priority-block">
+      <div class="priority-header p0">
+        <span class="priority-label">P0</span>
+        <span class="priority-title">主力内容 — 话题引爆优先，集中资源执行</span>
+      </div>
+      <div class="priority-body">
+        <ul>
+          <li>
+            <strong>🐾 宠物预测 — 猫/狗选风扇颜色，哪个队伍走更远</strong><br>
+            <span>传播天花板最高。宠物内容TikTok自然流量基础盘最大，算法友好。四个配色实物并排，宠物自由选择，不剪辑结果——不确定性才是话题核心。评论区会自发站队，不需要额外设计CTA。</span><br>
+            <span style="color:#888;font-size:12px;margin-top:4px;display:block">对应红人：宠物垂直账号，不需要有任何足球/世界杯相关内容历史</span>
+          </li>
+          <li>
+            <strong>🎯 All-in押注预测 — 博主押注式预测内容</strong><br>
+            <span>红人用个人信用背书押注某支队伍夺冠，对应配色作为"信物"出镜。唯一一个能做前后两条内容的方向（押注+结果揭晓）。每当该队赢球可出一条短内容持续引流。</span><br>
+            <span style="color:#888;font-size:12px;margin-top:4px;display:block">对应红人：有强烈个人观点风格的娱乐类，或有国家队归属感的西语裔红人</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="priority-block">
+      <div class="priority-header p1">
+        <span class="priority-label">P1</span>
+        <span class="priority-title">次级内容 — 视觉扩散 + 身份认同</span>
+      </div>
+      <div class="priority-body">
+        <ul>
+          <li>
+            <strong>😂 Reaction视频 — 四国球迷看进球反应对比（搭配四款配色）</strong><br>
+            <span>降低执行门槛：不需要找四个不同国籍的红人，找一个有喜剧/表演基因的红人模拟四国球迷夸张反应，配上四款配色，是更可控的版本。</span><br>
+            <span style="color:#888;font-size:12px;margin-top:4px;display:block">对应红人：有喜剧/表演基因的娱乐类</span>
+          </li>
+          <li>
+            <strong>👗 四国看球OOTD + 搭配队服造型（合并成一条）</strong><br>
+            <span>这两个方向本质是同一类内容，合并成"Which country's fan are you?"的四配色对比合辑，视觉冲击来自四个配色并排对比，单独展示效果打折。</span><br>
+            <span style="color:#888;font-size:12px;margin-top:4px;display:block">对应红人：穿搭/时尚类，或有造型感的生活方式红人</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="priority-block">
+      <div class="priority-header p2">
+        <span class="priority-label">P2</span>
+        <span class="priority-title">辅助内容 — 有合适红人才做，不主动规划资源</span>
+      </div>
+      <div class="priority-body">
+        <ul>
+          <li>
+            <strong>🎯 套圈挑战 / 游戏竞猜</strong><br>
+            <span>执行成本高，话题天花板有限。宠物预测和All-in押注已覆盖"预测机制"核心，这两个是弱化版本。如果红人自发想做，可以支持，但不建议主动投入资源。</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <strong>场景植入内容（副线）：</strong>户外看球、家庭watch party、summer essentials等融入式内容，按独立的受众匹配逻辑执行，提供曝光基础盘。与主线创意内容用不同的红人资源，Brief框架完全分开。
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: INFLUENCER -->
+<section id="influencer">
+  <div class="wrap">
+    <div class="section-label">红人策略</div>
+    <h2 class="section-title">两套选人逻辑，不能混用</h2>
+    <p class="section-desc">Coachella最大的坑是用"红人到场了"代替"受众会买"。世界杯的选人标准要完全重建。</p>
+
+    <div class="insight" style="margin-bottom:32px">
+      <div class="insight-title">关键原则</div>
+      <p>主线创意内容：<strong style="color:#fff">按创意逻辑倒推红人</strong>——看这条内容的传播机制需要什么类型的红人，而不是先定红人类型再填内容。<br><br>
+      副线场景植入：<strong style="color:#fff">按受众匹配逻辑选红人</strong>——看粉丝有没有"户外夏天好物购买"的行为习惯。</p>
+    </div>
+
+    <h3 style="color:var(--white);font-size:18px;margin-bottom:16px">主线创意内容 — 按内容倒推</h3>
+    <div class="table-wrap" style="margin-bottom:32px">
+      <table>
+        <thead>
+          <tr><th>创意方向</th><th>需要的红人特质</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>宠物预测</strong></td>
+            <td>有宠物且镜头感强，宠物内容互动率高，粉丝对宠物行为反应敏感</td>
+          </tr>
+          <tr>
+            <td><strong>All-in押注</strong></td>
+            <td>有强烈个人观点风格，粉丝信任其判断；或有国家队强归属感（西语裔押注阿根廷可信度最高）</td>
+          </tr>
+          <tr>
+            <td><strong>Reaction对比</strong></td>
+            <td>有喜剧/表演基因，能放大情绪反应，最好本身是某队狂热球迷（真实情绪>表演）</td>
+          </tr>
+          <tr>
+            <td><strong>OOTD/造型</strong></td>
+            <td>穿搭内容基因，粉丝对造型本身感兴趣</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="color:var(--white);font-size:18px;margin-bottom:16px">副线场景植入 — 受众匹配逻辑</h3>
+    <div class="grid grid-2">
+      <div class="card">
+        <div style="margin-bottom:12px"><span class="badge badge-red">优先级一</span></div>
+        <div class="card-title">🇲🇽 美国西语裔生活方式红人</div>
+        <div class="card-body">
+          粉丝有强烈的阿根廷/西班牙队归属感，户外聚会文化浓厚。内容历史中有好物推荐、节日聚会、夏日生活类内容。<br><br>
+          <strong style="color:#fff">为什么是P0：</strong>美国6000万+西语裔人口，TikTok互动率高于英语主流内容，阿根廷配色身份认同是天然评论区引爆点。<br><br>
+          <strong style="color:#fff">配色匹配：</strong>阿根廷（主）、西班牙（次）
+        </div>
+      </div>
+      <div class="card">
+        <div style="margin-bottom:12px"><span class="badge badge-red">优先级一</span></div>
+        <div class="card-title">🇺🇸 美国本土 Summer Essentials 红人</div>
+        <div class="card-body">
+          粉丝关注夏天户外生活、聚会、旅行。有festival essentials、summer must-haves、outdoor gear类内容历史。<br><br>
+          <strong style="color:#fff">筛选验证：</strong>翻评论区是否有粉丝主动问"这个哪里买"——这类粉丝群体才对产品内容有响应。<br><br>
+          <strong style="color:#fff">配色匹配：</strong>美国队配色，主场情绪+爱国属性
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px">
+      <div class="priority-block">
+        <div class="priority-header p2">
+          <span class="priority-label">三层筛选标准</span>
+          <span class="priority-title">副线红人通用验证流程</span>
+        </div>
+        <div class="priority-body">
+          <ul>
+            <li><strong>第一层：粉丝有购买动机</strong> — 历史内容中出现过 festival packing / outdoor gear / summer essentials 等关键词</li>
+            <li><strong>第二层：内容有产品推荐基因</strong> — 有过好物推荐、装备测评类内容，粉丝接受度更高，不会感知违和</li>
+            <li><strong>第三层：评论区质量验证</strong> — 翻近期内容评论区，有无粉丝主动问"这个哪里买"、"这是什么牌子"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: MATCHUP -->
+<section id="matchup">
+  <div class="wrap">
+    <div class="section-label">赛程机会</div>
+    <h2 class="section-title">四支队伍的赛程对决分析</h2>
+    <p class="section-desc">小组赛四支队伍完全不在同一组，不会直接相遇。淘汰赛阶段是PK内容的核心机会节点。</p>
+
+    <div class="grid grid-4" style="margin-bottom:32px">
+      <div class="card" style="border-color:rgba(200,16,38,.3)">
+        <div style="font-size:24px;margin-bottom:8px">🇺🇸</div>
+        <div class="card-title">D组 · 美国</div>
+        <div class="card-body" style="font-size:13px">巴拉圭 / 澳大利亚 / 土耳其<br><br><span class="badge badge-red">同侧半区</span> 与阿根廷</div>
+      </div>
+      <div class="card" style="border-color:rgba(212,160,23,.3)">
+        <div style="font-size:24px;margin-bottom:8px">🇪🇸</div>
+        <div class="card-title">H组 · 西班牙</div>
+        <div class="card-body" style="font-size:13px">佛得角 / 沙特阿拉伯 / 乌拉圭<br><br><span class="badge badge-gold">同侧半区</span> 与法国</div>
+      </div>
+      <div class="card" style="border-color:rgba(212,160,23,.3)">
+        <div style="font-size:24px;margin-bottom:8px">🇫🇷</div>
+        <div class="card-title">I组 · 法国</div>
+        <div class="card-body" style="font-size:13px">塞内加尔 / 伊拉克 / 挪威<br><br><span class="badge badge-gold">同侧半区</span> 与西班牙</div>
+      </div>
+      <div class="card" style="border-color:rgba(200,16,38,.3)">
+        <div style="font-size:24px;margin-bottom:8px">🇦🇷</div>
+        <div class="card-title">J组 · 阿根廷</div>
+        <div class="card-body" style="font-size:13px">阿尔及利亚 / 奥地利 / 约旦<br><br><span class="badge badge-red">同侧半区</span> 与美国</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>对阵组合</th><th>最早相遇轮次</th><th>内容机会</th><th>优先级</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🇦🇷 阿根廷 vs 🇺🇸 美国</strong></td>
+            <td>四分之一决赛或半决赛</td>
+            <td>你们最强的PK内容节点。两个P0配色直接碰撞，主场美国 vs 卫冕冠军，情感对立感最强</td>
+            <td><span class="badge badge-red">最高</span></td>
+          </tr>
+          <tr>
+            <td><strong>🇫🇷 法国 vs 🇪🇸 西班牙</strong></td>
+            <td>半决赛</td>
+            <td>两强对决，欧洲市场话题度高</td>
+            <td><span class="badge badge-gold">高</span></td>
+          </tr>
+          <tr>
+            <td><strong>🇪🇸 西班牙 vs 🇺🇸 美国</strong></td>
+            <td>四分之一决赛或半决赛</td>
+            <td>西语裔受众两队归属感对立，话题性强</td>
+            <td><span class="badge badge-gold">高</span></td>
+          </tr>
+          <tr>
+            <td><strong>🇫🇷 法国 vs 🇺🇸 美国</strong></td>
+            <td>半决赛</td>
+            <td>可做PK，但情感对立感弱于阿根廷vs美国</td>
+            <td><span class="badge badge-gray">中</span></td>
+          </tr>
+          <tr>
+            <td><strong>🇪🇸 西班牙 vs 🇦🇷 阿根廷</strong></td>
+            <td>决赛才能相遇（刻意设计）</td>
+            <td>"这两个配色如果相遇，就是决赛"——决赛前出"你想看哪个配色夺冠"押注内容，话题势能最大</td>
+            <td><span class="badge badge-red">最高</span></td>
+          </tr>
+          <tr>
+            <td><strong>🇫🇷 法国 vs 🇦🇷 阿根廷</strong></td>
+            <td>决赛才能相遇（刻意设计）</td>
+            <td>同上，2022世界杯决赛重演话题，传播力强</td>
+            <td><span class="badge badge-red">最高</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <strong>PK内容不需要等到两队真的对上：</strong>赛前预热期就可以做"两个配色PK"预测内容——"If these two meet in the Final, which side are you on?" 让粉丝提前站队，真正对上时评论区已经有积累的讨论。
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: BRIEF -->
+<section id="brief">
+  <div class="wrap">
+    <div class="section-label">执行标准</div>
+    <h2 class="section-title">Brief四要素框架</h2>
+    <p class="section-desc">基于Coachella阶段的内容执行经验，世界杯每条内容的Brief统一包含以下四个要素，确保内容口径一致、话题度可控。</p>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-icon">🎭</div>
+        <div class="card-title">要素一：情绪框架（必须给）</div>
+        <div class="card-body">不能让红人自己决定叙事基调。每个阶段给定明确的情绪方向：预热期→悬念感，行前期→紧迫感，赛期→戏剧性，赛后→真实感。</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⏱️</div>
+        <div class="card-title">要素二：产品前置出场</div>
+        <div class="card-body"><strong style="color:#fff">产品在视频前5秒必须出现在画面里，配色清晰可见。</strong>TikTok/IG算法在前3秒判断内容属性，产品出场时机直接影响算法分发效率。</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <div class="card-title">要素三：强制CTA三选一</div>
+        <div class="card-body">
+          不做开放题，提供三个选项让红人选一个：<br><br>
+          <strong>A</strong> 问题型："What's your must-have for watching outdoors this summer?"<br>
+          <strong>B</strong> 身份认同型："Which team's color would you pick?"<br>
+          <strong>C</strong> 对比型："Tell me you've never been to an outdoor watch party without telling me"
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚠️</div>
+        <div class="card-title">要素四：合规红线</div>
+        <div class="card-body">不能出现 "official"、"licensed"、"联名"、"合作款"。统一表述："World Cup season colorway" 或 "game day collection"。不能出现FIFA官方logo或国家足协标识。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: BUDGET -->
+<section id="budget">
+  <div class="wrap">
+    <div class="section-label">资源分配</div>
+    <h2 class="section-title">中等预算分配建议</h2>
+    <p class="section-desc">不要平均分配四个配色的资源，集中打P0方向，用Boost代替追加红人数量。</p>
+
+    <div class="grid grid-3" style="margin-bottom:32px">
+      <div class="card" style="border-color:rgba(200,16,38,.4)">
+        <div style="font-size:36px;font-weight:800;color:var(--red);margin-bottom:8px">50%</div>
+        <div class="card-title">西语裔红人</div>
+        <div class="card-body">阿根廷+西班牙配色。最高ROI方向，西语裔互动率高，身份认同转化直接。</div>
+      </div>
+      <div class="card" style="border-color:rgba(212,160,23,.4)">
+        <div style="font-size:36px;font-weight:800;color:var(--gold);margin-bottom:8px">30%</div>
+        <div class="card-title">本土生活方式红人</div>
+        <div class="card-body">美国队配色。主力市场，覆盖英语主流受众，提供基础曝光盘。</div>
+      </div>
+      <div class="card" style="border-color:rgba(39,174,96,.3)">
+        <div style="font-size:36px;font-weight:800;color:#6fcf97;margin-bottom:8px">20%</div>
+        <div class="card-title">优质内容 Boost</div>
+        <div class="card-body">自然流量跑出来表现好的内容做Boost，单条触达放大3–5倍，ROI高于多找红人。Coachella没做这步，世界杯补上。</div>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><span class="kpi-val">100%</span><span class="kpi-lbl">每条内容CTA执行率</span></div>
+      <div class="kpi"><span class="kpi-val">前5秒</span><span class="kpi-lbl">产品出场时机要求</span></div>
+      <div class="kpi"><span class="kpi-val">4次</span><span class="kpi-lbl">配色独立释放事件</span></div>
+      <div class="kpi"><span class="kpi-val">6阶段</span><span class="kpi-lbl">全周期内容覆盖</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Aecooly</strong> · 2026 FIFA World Cup 红人营销执行方案 · 内部文件，请勿外传
+</footer>
+
+</body>
+</html>
